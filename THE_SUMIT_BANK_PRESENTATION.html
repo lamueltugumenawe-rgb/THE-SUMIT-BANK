@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SUMIT BANK - Presentation Slides</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 9;
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .slide-header {
+            background: linear-gradient(90deg, #071b36, #0d47a1);
+            color: white;
+            padding: 16px 30px;
+            border-top: 5px solid #f59e0b;
+        }
+        .slide-body {
+            padding: 30px 40px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        .slide-footer {
+            background: #f1f5f9;
+            padding: 10px 30px;
+            font-size: 11px;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        .card-custom {
+            border: 1.5px solid #0d47a1;
+            border-radius: 10px;
+            padding: 20px;
+            height: 100%;
+            background: #f8fafc;
+        }
+        .card-custom.green {
+            border-color: #00897b;
+        }
+        .card-custom.gold {
+            border-color: #f59e0b;
+        }
+        .slide {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+        }
+        .slide.active {
+            display: flex;
+        }
+        .nav-controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn-ctrl {
+            background: #1e293b;
+            color: white;
+            border: 1px solid #334155;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-ctrl:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active" id="slide-1">
+            <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center p-5" style="background: linear-gradient(135deg, #071b36, #0d47a1); color: white;">
+                <span class="badge bg-warning text-dark px-3 py-2 fw-bold mb-3">UGANDA CHRISTIAN UNIVERSITY &bull; ADVENT 2026</span>
+                <h1 class="display-5 fw-bold mb-2">THE SUMIT BANK MANAGEMENT SYSTEM</h1>
+                <h4 class="text-warning mb-3">Core Banking & Microfinance Database Solution (UN SDG 8 & 1)</h4>
+                <p class="text-light mb-4" style="max-width: 750px;">A project-based database implementation featuring Enhanced Entity-Relationship modeling, ACID-compliant stored procedures, automated integrity triggers, granular RBAC, and disaster recovery automation.</p>
+                <div class="p-3 rounded-3 bg-dark bg-opacity-50 text-light small border border-secondary" style="max-width: 650px;">
+                    <div><strong>Course:</strong> CSC2209 Database Programming &bull; <strong>Department:</strong> Computing & Technology</div>
+                    <div><strong>Faculty:</strong> Engineering, Design and Technology &bull; <strong>Year:</strong> 2, Semester 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 1: PROBLEM CONTEXT</small>
+                <h3 class="mb-0 fw-bold">Executive Summary & Problem Statement</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-triangle-exclamation me-2"></i>Real-World Challenges</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>Financial Exclusion:</strong> Over 60% of rural Ugandan farmers and female traders lack access to formal banking.</li>
+                                <li class="mb-2"><strong>Manual Ledger Inaccuracies:</strong> Discrepancies, delayed reconciliations, and vulnerability to bookkeeping fraud.</li>
+                                <li class="mb-2"><strong>Concurrency & Overdrafts:</strong> Simultaneous withdrawals without row-level locks trigger illegal negative balances.</li>
+                                <li class="mb-2"><strong>Rigid Microcredit:</strong> Absence of structured seasonal agricultural loans and automated repayment tracking.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom green">
+                            <h5 class="fw-bold text-success mb-3"><i class="fa-solid fa-circle-check me-2"></i>The Sumit Bank Solution</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>ACID Relational Engine:</strong> Built on MySQL Server with 14 normalized tables in 3NF/BCNF.</li>
+                                <li class="mb-2"><strong>Enhanced ERD (EERD):</strong> Generalization/Specialization for Individual & Corporate entities.</li>
+                                <li class="mb-2"><strong>Atomic Stored Procedures:</strong> Deposits, withdrawals, and deadlock-free transfers.</li>
+                                <li class="mb-2"><strong>Automated Triggers:</strong> Negative balance guards and instant forensic audit logging.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 2 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide" id="slide-3">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 1: SDG MAPPING</small>
+                <h3 class="mb-0 fw-bold">United Nations SDG Alignment & Indicators</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-2">UN Sustainable Development Goals</h5>
+                            <p class="small text-muted mb-2">Aligned with international development targets:</p>
+                            <div class="p-2 mb-2 bg-white rounded border">
+                                <strong>SDG 8: Decent Work & Economic Growth</strong><br>
+                                <small class="text-muted">Target 8.10: Strengthen capacity of domestic financial institutions to expand access to banking for all.</small>
+                            </div>
+                            <div class="p-2 bg-white rounded border">
+                                <strong>SDG 1: No Poverty (Target 1.4)</strong><br>
+                                <small class="text-muted">Equal rights to economic resources, formal savings, and microfinance for vulnerable groups.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom gold">
+                            <h5 class="fw-bold text-dark mb-2">Two Measurable Indicators</h5>
+                            <div class="p-2 mb-2 bg-white rounded border">
+                                <strong>Indicator 1: Microcredit Outreach & Recovery Rate</strong><br>
+                                <small class="text-muted">Monitors credit volume extended to smallholders & female MSMEs, plus recovery rate % via <code>v_sdg8_financial_inclusion_metrics</code>.</small>
+                            </div>
+                            <div class="p-2 bg-white rounded border">
+                                <strong>Indicator 2: Transaction Integrity & Audit Forensics</strong><br>
+                                <small class="text-muted">100% automated trigger capture of balance changes, zero un-audited ledger modifications, and sub-second atomic fund transfers.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 3 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide" id="slide-4">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 1: STAKEHOLDER ARCHITECTURE</small>
+                <h3 class="mb-0 fw-bold">Stakeholder Roles & Information Needs</h3>
+            </div>
+            <div class="slide-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Stakeholder</th>
+                                <th>Operational Responsibility</th>
+                                <th>Assigned Database Privileges (Least Privilege)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>System Administrator</strong></td>
+                                <td>Schema tuning, user provisioning, backup and disaster recovery.</td>
+                                <td><code>role_bank_admin</code>: Full administrative rights (<code>ALL PRIVILEGES</code>).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Branch Manager</strong></td>
+                                <td>Branch liquidity, credit approval, compliance oversight.</td>
+                                <td><code>role_branch_manager</code>: Views on branch summaries, loan approvals.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bank Teller</strong></td>
+                                <td>Cash counter operations, customer onboarding, transfers.</td>
+                                <td><code>role_bank_teller</code>: Execute <code>sp_deposit</code>, <code>sp_withdraw</code>, <code>sp_transfer_funds</code>; zero audit log access.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Loan Officer</strong></td>
+                                <td>Microcredit appraisal, disbursement, repayment collection.</td>
+                                <td><code>role_loan_officer</code>: Execute <code>sp_disburse_microfinance_loan</code>, <code>sp_record_loan_repayment</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Compliance Auditor</strong></td>
+                                <td>Forensic investigations, Anti-Money Laundering review.</td>
+                                <td><code>role_compliance_auditor</code>: Read-only access to <code>audit_logs</code> and <code>v_suspicious_aml_transactions</code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 4 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide" id="slide-5">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 2: DATABASE DESIGN & EERD</small>
+                <h3 class="mb-0 fw-bold">Enhanced Entity-Relationship Diagram (EERD)</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-2">Generalization & Specialization</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>Customers Superclass:</strong> Specialized into <code>Individual_Customers</code> (NIN, DOB, gender) and <code>Corporate_Customers</code> (URSB Reg, TIN, sector) with disjoint <code>{d}</code> constraint.</li>
+                                <li class="mb-2"><strong>Accounts Superclass:</strong> Specialized into <code>Savings_Accounts</code> (interest rate, min balance) and <code>Current_Accounts</code> (overdraft, checkbook) with disjoint <code>{d}</code> constraint.</li>
+                                <li class="mb-2"><strong>Microfinance Lending Entities:</strong> <code>Loans</code> facility with <code>Loan_Repayments</code> ledger.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom green">
+                            <h5 class="fw-bold text-success mb-2">Relational Normalization & Multiplicity</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>Normalized to 3NF / BCNF:</strong> Eliminates insertion, update, and deletion anomalies.</li>
+                                <li class="mb-2"><strong>Referential Actions:</strong> <code>ON UPDATE CASCADE</code> and <code>ON DELETE RESTRICT</code> protect financial ledgers.</li>
+                                <li class="mb-2"><strong>Subclass Synchrony:</strong> <code>ON DELETE CASCADE</code> on specialized child tables ensures clean entity lifecycle management.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 5 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide" id="slide-6">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 3: DDL IMPLEMENTATION</small>
+                <h3 class="mb-0 fw-bold">Data Validation & Relational Schema</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-primary mb-2">Primary & Candidate Keys</h6>
+                            <small class="text-muted">Auto-increment integer primary keys across all tables; unique candidate keys on <code>branch_code</code>, <code>national_id</code>, <code>tax_id</code>, <code>account_number</code>, <code>reference_number</code>, <code>phone</code>, <code>email</code>.</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-success mb-2">Domain CHECK Constraints</h6>
+                            <small class="text-muted">
+                                &bull; <code>balance &gt;= 0.00</code><br>
+                                &bull; <code>amount &gt; 0.00</code><br>
+                                &bull; <code>gender IN ('MALE','FEMALE')</code><br>
+                                &bull; <code>role IN ('ADMIN','TELLER',...)</code><br>
+                                &bull; <code>status IN ('ACTIVE','DORMANT')</code>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-dark mb-2">High-Performance Indexes</h6>
+                            <small class="text-muted">B-Tree indexes created on customer phone numbers, depository account numbers, transaction timestamps, and audit date columns for sub-second retrieval.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 6 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 7 -->
+        <div class="slide" id="slide-7">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 4: STORED PROCEDURES</small>
+                <h3 class="mb-0 fw-bold">Database Programming: Stored Procedures</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-2">Operational Transactions</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><code>sp_deposit</code>: Row-level lock (<code>FOR UPDATE</code>), credits balance, inserts immutable transaction, returns receipt.</li>
+                                <li class="mb-2"><code>sp_withdraw</code>: Verifies active status and enforces minimum balance reserves before debiting.</li>
+                                <li class="mb-2"><code>sp_transfer_funds</code>: Deterministic locking (<code>LEAST(src,dest)</code> then <code>GREATEST(src,dest)</code>) prevents deadlocks; dual-entry ledger update with service fee.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom green">
+                            <h5 class="fw-bold text-success mb-2">Microfinance Procedures (SDG 8 & 1)</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><code>sp_disburse_microfinance_loan</code>: Computes simple interest schedule, creates loan facility, and credits customer account atomically.</li>
+                                <li class="mb-2"><code>sp_record_loan_repayment</code>: Deducts principal and interest portions, decrements balance, and auto-closes facility when cleared.</li>
+                                <li class="mb-2"><code>DECLARE EXIT HANDLER FOR SQLEXCEPTION</code>: Guarantees full rollback on any failure.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 7 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 8 -->
+        <div class="slide" id="slide-8">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 4: AUTOMATION TRIGGERS</small>
+                <h3 class="mb-0 fw-bold">Database Triggers & Business Automation</h3>
+            </div>
+            <div class="slide-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Trigger Name</th>
+                                <th>Event & Table</th>
+                                <th>Enforced Business Rule & Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>trg_accounts_prevent_negative_balance</code></td>
+                                <td>BEFORE UPDATE on accounts</td>
+                                <td>Signals SQLSTATE '45000' if balance dips below 0.00, aborting unauthorized overdrafts.</td>
+                            </tr>
+                            <tr>
+                                <td><code>trg_transfers_distinct_accounts</code></td>
+                                <td>BEFORE INSERT on transfers</td>
+                                <td>Prohibits transfer when source and destination accounts are identical.</td>
+                            </tr>
+                            <tr>
+                                <td><code>trg_accounts_audit_balance_change</code></td>
+                                <td>AFTER UPDATE on accounts</td>
+                                <td>Automatically writes previous and updated balances into <code>audit_logs</code> with user context.</td>
+                            </tr>
+                            <tr>
+                                <td><code>trg_customers_audit_kyc_change</code></td>
+                                <td>AFTER UPDATE on customers</td>
+                                <td>Captures phone, email, and status changes for KYC regulatory compliance.</td>
+                            </tr>
+                            <tr>
+                                <td><code>trg_transactions_aml_alert</code></td>
+                                <td>AFTER INSERT on transactions</td>
+                                <td>Surveillance rule: Automatically logs an alert in <code>audit_logs</code> for transactions &gt;= UGX 10,000,000.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 8 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 9 -->
+        <div class="slide" id="slide-9">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 4: ANALYTICAL VIEWS</small>
+                <h3 class="mb-0 fw-bold">Reporting Views & SDG Monitoring</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-primary mb-1"><code>v_sdg8_financial_inclusion_metrics</code></h6>
+                            <small class="text-muted">Calculates total credit extended to smallholders, female-owned enterprises, and computes overall recovery rate percentage.</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-success mb-1"><code>v_branch_financial_summary</code></h6>
+                            <small class="text-muted">Aggregates regional branch performance: total clients, accounts, savings deposits, current deposits, and total liquidity.</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-dark mb-1"><code>v_loan_portfolio_and_risk</code></h6>
+                            <small class="text-muted">Real-time credit risk tiers: <code>PERFORMING_GOOD</code>, <code>DUE_SOON_ATTENTION</code>, <code>OVERDUE_DEFAULT_RISK</code>, <code>FULLY_REPAID</code>.</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded border">
+                            <h6 class="fw-bold text-danger mb-1"><code>v_suspicious_aml_transactions</code></h6>
+                            <small class="text-muted">Anti-Money Laundering view flagging transactions exceeding UGX 5,000,000 for compliance review.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 9 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 -->
+        <div class="slide" id="slide-10">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 4: SECURITY & RBAC</small>
+                <h3 class="mb-0 fw-bold">Principle of Least Privilege (PoLP)</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-2">Five Dedicated Database Roles</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>role_bank_admin:</strong> Full privileges on database schema.</li>
+                                <li class="mb-2"><strong>role_branch_manager:</strong> Reporting views, status update authorizations.</li>
+                                <li class="mb-2"><strong>role_bank_teller:</strong> Executes deposits, withdrawals, transfers. Zero audit log access.</li>
+                                <li class="mb-2"><strong>role_loan_officer:</strong> Executes microfinance disbursement and repayment.</li>
+                                <li class="mb-2"><strong>role_compliance_auditor:</strong> Strictly read-only on audit logs and AML views.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom green">
+                            <h5 class="fw-bold text-success mb-2">Security Enforcement</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>No Shared Superuser:</strong> Staff login using role-restricted accounts.</li>
+                                <li class="mb-2"><strong>Bcrypt Hashed Passwords:</strong> Credentials protected against dictionary attacks.</li>
+                                <li class="mb-2"><strong>Immutable Audit Ledger:</strong> Tellers cannot modify or delete audit trails.</li>
+                                <li class="mb-2"><strong>Default Roles Activated:</strong> Explicitly assigned via <code>SET DEFAULT ROLE</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 10 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 11 -->
+        <div class="slide" id="slide-11">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 4: BACKUP & RECOVERY</small>
+                <h3 class="mb-0 fw-bold">Disaster Recovery Strategy & Automation</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-2">Recovery Metrics (RTO & RPO)</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>RPO &lt; 5 Minutes:</strong> MySQL continuous binary logging (<code>binlog</code>) captures real-time transactions for point-in-time recovery.</li>
+                                <li class="mb-2"><strong>RTO &lt; 15 Minutes:</strong> Automated logical backups generated daily via <code>mysqldump</code>.</li>
+                                <li class="mb-2"><strong>Single Transaction Guarantee:</strong> <code>--single-transaction</code> flag ensures zero-downtime consistent snapshots.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom gold">
+                            <h5 class="fw-bold text-dark mb-2">Execution Scripts</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><code>backup_database.bat</code>: Generates <code>the_sumit_bank_full_dump.sql</code> including all routines, triggers, and events.</li>
+                                <li class="mb-2"><code>restore_database.bat</code>: Automated disaster recovery restoration script.</li>
+                                <li class="mb-2">Clean dump file included directly in the submission archive.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 11 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 12 -->
+        <div class="slide" id="slide-12">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 5: VERIFICATION TESTING</small>
+                <h3 class="mb-0 fw-bold">Automated Test Execution Results</h3>
+            </div>
+            <div class="slide-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Test</th>
+                                <th>Target Feature</th>
+                                <th>Action Performed</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TC01</td>
+                                <td>CHECK Constraints</td>
+                                <td>Insert negative account balance</td>
+                                <td><span class="badge bg-success">PASSED</span> Rejected by MySQL</td>
+                            </tr>
+                            <tr>
+                                <td>TC02</td>
+                                <td><code>sp_deposit</code></td>
+                                <td>Deposit UGX 250,000 into SUM100001</td>
+                                <td><span class="badge bg-success">PASSED</span> Balance 1,750,000 UGX</td>
+                            </tr>
+                            <tr>
+                                <td>TC03</td>
+                                <td><code>sp_withdraw</code></td>
+                                <td>Withdraw UGX 50,000 with min reserve check</td>
+                                <td><span class="badge bg-success">PASSED</span> Balance 1,700,000 UGX</td>
+                            </tr>
+                            <tr>
+                                <td>TC04</td>
+                                <td><code>sp_transfer_funds</code></td>
+                                <td>Atomic transfer of UGX 75,000</td>
+                                <td><span class="badge bg-success">PASSED</span> Dual ledger updated</td>
+                            </tr>
+                            <tr>
+                                <td>TC05</td>
+                                <td><code>sp_disburse_microfinance_loan</code></td>
+                                <td>Disburse UGX 3,000,000 agricultural credit</td>
+                                <td><span class="badge bg-success">PASSED</span> Account credited</td>
+                            </tr>
+                            <tr>
+                                <td>TC06</td>
+                                <td><code>sp_record_loan_repayment</code></td>
+                                <td>Repay UGX 1,000,000 on active loan</td>
+                                <td><span class="badge bg-success">PASSED</span> Debt reduced accurately</td>
+                            </tr>
+                            <tr>
+                                <td>TC07</td>
+                                <td><code>trg_accounts_prevent_negative_balance</code></td>
+                                <td>Direct SQL update making balance &lt; 0</td>
+                                <td><span class="badge bg-success">PASSED</span> Error 45000 signaled</td>
+                            </tr>
+                            <tr>
+                                <td>TC08</td>
+                                <td><code>trg_accounts_audit_balance_change</code></td>
+                                <td>Audit verification after balance update</td>
+                                <td><span class="badge bg-success">PASSED</span> Forensic log captured</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 12 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 13 -->
+        <div class="slide" id="slide-13">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">MILESTONE 5: WEB APPLICATION DEMO</small>
+                <h3 class="mb-0 fw-bold">Interactive Web Management Portal</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-4 h-100">
+                    <div class="col-md-6">
+                        <div class="card-custom">
+                            <h5 class="fw-bold text-primary mb-2">Modern Core Banking Interface</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>Architecture:</strong> Node.js, Express 5, Bootstrap 5, MySQL2 Connection Pool.</li>
+                                <li class="mb-2"><strong>Role-Based Staff Login:</strong> Secure session handling with bcrypt verification.</li>
+                                <li class="mb-2"><strong>Live Operations Screen:</strong> Counter deposits, cash withdrawals, and fund transfers executing stored procedures directly.</li>
+                                <li class="mb-2"><strong>Instant Modal Receipts:</strong> Transaction reference codes and real-time balance calculations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-custom green">
+                            <h5 class="fw-bold text-success mb-2">Microfinance & SDG Dashboards</h5>
+                            <ul class="small mb-0">
+                                <li class="mb-2"><strong>Microcredit Module:</strong> Appraise agricultural input credit, record mobile money repayments, and inspect portfolio risk grading.</li>
+                                <li class="mb-2"><strong>SDG 8 Metric Cards:</strong> Live KPI summary of credit disbursed, recovery rate, and regional branch liquidity.</li>
+                                <li class="mb-2"><strong>AML & Audit Center:</strong> Real-time compliance feed capturing automated trigger logs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 13 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 14 -->
+        <div class="slide" id="slide-14">
+            <div class="slide-header">
+                <small class="text-warning fw-bold">PROJECT DELIVERABLES SUMMARY</small>
+                <h3 class="mb-0 fw-bold">Submission Deliverables Checklist</h3>
+            </div>
+            <div class="slide-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-primary"><i class="fa-solid fa-database me-2"></i>Database Scripts</h6>
+                            <ul class="small text-muted mb-0 ps-3">
+                                <li><code>01_database_setup.sql</code></li>
+                                <li><code>02_schema_ddl.sql</code> (EERD)</li>
+                                <li><code>03_sample_data_dml.sql</code></li>
+                                <li><code>04_views_and_reporting.sql</code></li>
+                                <li><code>05_stored_procedures_and_triggers.sql</code></li>
+                                <li><code>06_security_rbac_and_users.sql</code></li>
+                                <li><code>07_backup_and_recovery.sql</code></li>
+                                <li><code>08_testing_and_verification.sql</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-success"><i class="fa-solid fa-file-pdf me-2"></i>Documentation</h6>
+                            <ul class="small text-muted mb-0 ps-3">
+                                <li>Full Academic Report (&le; 10 pages)</li>
+                                <li>Printable HTML Report (Ctrl+P ready)</li>
+                                <li>PowerPoint Deck (<code>.pptx</code>)</li>
+                                <li>Interactive Web Presentation</li>
+                                <li>Enhanced ERD Specification (<code>.md</code>)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <h6 class="fw-bold text-dark"><i class="fa-solid fa-server me-2"></i>Dump & Automation</h6>
+                            <ul class="small text-muted mb-0 ps-3">
+                                <li><code>the_sumit_bank_full_dump.sql</code></li>
+                                <li><code>backup_database.bat</code></li>
+                                <li><code>restore_database.bat</code></li>
+                                <li>Working Express.js Web App</li>
+                                <li>Compressed Submission ZIP</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>The Sumit Bank Management System &bull; Slide 14 of 15</span>
+                <span>Uganda Christian University</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 15 -->
+        <div class="slide" id="slide-15">
+            <div class="h-100 d-flex flex-column justify-content-center align-items-center text-center p-5" style="background: linear-gradient(135deg, #071b36, #0d47a1); color: white;">
+                <span class="badge bg-warning text-dark px-3 py-2 fw-bold mb-3">EXAMINATION DEFENSE READY</span>
+                <h2 class="display-6 fw-bold mb-2">THANK YOU</h2>
+                <h5 class="text-warning mb-4">The Sumit Bank Management System</h5>
+                <p class="text-light small mb-4" style="max-width: 650px;">
+                    "A Complete Education for A Complete Person"<br>
+                    Uganda Christian University &bull; Faculty of Engineering, Design and Technology
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="/dashboard.html" class="btn btn-warning fw-bold btn-sm"><i class="fa-solid fa-play me-1"></i> Open Live System Demo</a>
+                    <a href="/THE_SUMIT_BANK_DOCUMENTATION_REPORT.html" target="_blank" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-file-lines me-1"></i> View Report</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION CONTROLS -->
+    <div class="nav-controls">
+        <button class="btn-ctrl" onclick="prevSlide()"><i class="fa-solid fa-arrow-left me-1"></i> Previous</button>
+        <span class="text-light small fw-bold" id="slideNumber">Slide 1 / 15</span>
+        <button class="btn-ctrl" onclick="nextSlide()">Next <i class="fa-solid fa-arrow-right ms-1"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 15;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`slide-${n}`);
+            if (target) {
+                target.classList.add('active');
+                currentSlide = n;
+                document.getElementById('slideNumber').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>

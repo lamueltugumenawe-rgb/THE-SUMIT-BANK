@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SUMIT BANK - Project Documentation Report (CSC2209)</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 20mm;
+            @bottom-right {
+                content: counter(page);
+            }
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.45;
+            color: #111827;
+            background: #ffffff;
+            margin: 0;
+            padding: 30px;
+            font-size: 11pt;
+        }
+        .cover {
+            text-align: center;
+            padding: 40px 20px;
+            page-break-after: always;
+            border-bottom: 2px solid #0d47a1;
+        }
+        .ucu-logo {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #b91c1c;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .faculty-header {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+        .report-title {
+            font-size: 22pt;
+            font-weight: bold;
+            color: #0f172a;
+            margin: 30px 0 10px 0;
+            text-transform: uppercase;
+        }
+        .report-subtitle {
+            font-size: 13pt;
+            color: #0d47a1;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        .meta-box {
+            display: inline-block;
+            text-align: left;
+            margin-top: 40px;
+            padding: 20px 30px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 11pt;
+        }
+        h2 {
+            color: #0f172a;
+            border-bottom: 1.5px solid #0d47a1;
+            padding-bottom: 4px;
+            margin-top: 25px;
+            font-size: 14pt;
+            page-break-after: avoid;
+        }
+        h3 {
+            color: #1e3a8a;
+            margin-top: 18px;
+            font-size: 12pt;
+            page-break-after: avoid;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 10pt;
+            page-break-inside: avoid;
+        }
+        th, td {
+            border: 1px solid #94a3b8;
+            padding: 6px 9px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: bold;
+        }
+        code {
+            font-family: Consolas, 'Courier New', monospace;
+            background-color: #f1f5f9;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 9.5pt;
+        }
+        .sdg-badge {
+            background: #0d47a1;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 9pt;
+            display: inline-block;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        @media print {
+            body { padding: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRINT BUTTON (SCREEN ONLY) -->
+    <div class="no-print" style="position: fixed; top: 15px; right: 20px; z-index: 1000; background: #0d47a1; padding: 10px 18px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
+        <button onclick="window.print()" style="background: white; color: #0d47a1; border: none; font-weight: bold; padding: 6px 14px; border-radius: 4px; cursor: pointer;">
+            Print / Save as PDF (Ctrl + P)
+        </button>
+        <a href="/dashboard.html" style="color: white; margin-left: 12px; text-decoration: none; font-weight: bold; font-size: 10pt;">&larr; Back to Dashboard</a>
+    </div>
+
+    <!-- COVER PAGE -->
+    <div class="cover">
+        <div class="ucu-logo">UGANDA CHRISTIAN UNIVERSITY</div>
+        <div class="faculty-header">
+            FACULTY OF ENGINEERING, DESIGN AND TECHNOLOGY<br>
+            DEPARTMENT OF COMPUTING AND TECHNOLOGY<br>
+            ADVENT 2026 SEMESTER EXAMINATION
+        </div>
+
+        <div style="margin: 40px 0;">
+            <span class="sdg-badge">UN SDG 8 (TARGET 8.10) &bull; UN SDG 1 (TARGET 1.4)</span>
+        </div>
+
+        <div class="report-title">THE SUMIT BANK MANAGEMENT SYSTEM</div>
+        <div class="report-subtitle">Design and Implementation of an Intelligent Core Banking & Microfinance Database Application</div>
+
+        <div class="meta-box">
+            <p><strong>Course Code:</strong> CSC2209</p>
+            <p><strong>Course Name:</strong> Database Programming</p>
+            <p><strong>Program:</strong> Bachelor of Science in Information Technology (BSIT)</p>
+            <p><strong>Year of Study:</strong> Year 2, Semester 1</p>
+            <p><strong>Examination Type:</strong> Project-Based Examination (Advent 2026)</p>
+            <p><strong>Database System:</strong> MySQL Enterprise Server 8.0/26.10 &bull; Node.js Express Client</p>
+            <p><strong>Submission Date:</strong> November / December 2026</p>
+        </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <h2>1. Project Title, Problem Definition & UN SDG Mapping</h2>
+    <h3>1.1 Project Title & Background</h3>
+    <p>
+        <strong>The Sumit Bank Management System: An Intelligent Core Banking and Microfinance Database Application for Financial Inclusion.</strong>
+        In Uganda, micro-enterprises and smallholder farmers represent over 70% of the active economic workforce, yet remain largely underserved by commercial financial institutions due to high administrative charges, lack of physical collaterals, and manual error-prone transaction processing. The Sumit Bank application establishes an automated, secure, and transactional database system designed to expand financial accessibility across Uganda's regional hubs (Kampala, Kabale, Mbarara, Jinja, and Gulu).
+    </p>
+
+    <h3>1.2 Alignment to United Nations Sustainable Development Goals</h3>
+    <p>
+        The project aligns directly with <strong>UN SDG 8 (Decent Work and Economic Growth)</strong>, specifically <strong>Target 8.10:</strong> <em>"Strengthen the capacity of domestic financial institutions to encourage and expand access to banking, insurance and financial services for all."</em> It secondarily addresses <strong>SDG 1 (No Poverty - Target 1.4)</strong> by ensuring vulnerable populations, smallholders, and women entrepreneurs gain equal access to financial assets, agricultural input microcredit, and formal savings.
+    </p>
+
+    <h3>1.3 Measurable Monitoring Indicators</h3>
+    <ul>
+        <li><strong>Indicator 1 (Microcredit Outreach & Repayment Velocity):</strong> Volume of credit extended to agricultural producers and female MSMEs across regional branches, and repayment percentage monitored via <code>v_sdg8_financial_inclusion_metrics</code> and <code>v_loan_portfolio_and_risk</code>.</li>
+        <li><strong>Indicator 2 (Transactional Integrity & Audit Compliance):</strong> 100% automated capture of balance adjustments and customer KYC modifications via triggers into <code>audit_logs</code> with zero discrepancy rate and sub-second atomic fund transfers.</li>
+    </ul>
+
+    <!-- SECTION 2 -->
+    <h2>2. Stakeholder Analysis & Requirements Specification</h2>
+    <h3>2.1 Stakeholder Matrix</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Stakeholder Role</th>
+                <th>Responsibilities</th>
+                <th>Information Needs & System Access</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>System Administrator</strong></td>
+                <td>System security, database tuning, disaster recovery backups, user account lifecycle.</td>
+                <td>Full administrative privileges (<code>ALL PRIVILEGES</code>), server metrics, backup/restore execution.</td>
+            </tr>
+            <tr>
+                <td><strong>Branch Manager</strong></td>
+                <td>Branch liquidity, microcredit approvals, teller reconciliation, regulatory compliance.</td>
+                <td><code>v_branch_financial_summary</code>, credit risk reports, authorization updates.</td>
+            </tr>
+            <tr>
+                <td><strong>Bank Teller</strong></td>
+                <td>Counter deposits, cash withdrawals, customer onboarding, inter-account transfers.</td>
+                <td><code>v_customer_portfolio</code>, daily balancing (<code>v_teller_daily_activity</code>), <code>sp_deposit</code>, <code>sp_withdraw</code>, <code>sp_transfer_funds</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Loan Officer</strong></td>
+                <td>Microcredit appraisal, borrower KYC validation, loan disbursement, repayment recording.</td>
+                <td><code>v_loan_portfolio_and_risk</code>, <code>v_sdg8_financial_inclusion_metrics</code>, <code>sp_disburse_microfinance_loan</code>, <code>sp_record_loan_repayment</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Compliance Auditor</strong></td>
+                <td>Internal audit, Anti-Money Laundering (AML) monitoring, forensic verification.</td>
+                <td>Read-only access to <code>audit_logs</code> and <code>v_suspicious_aml_transactions</code>. Zero data manipulation privilege.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2 Requirements Gathering Methodology</h3>
+    <p>
+        Requirements were collected through a mixed-methodology approach:
+        <strong>(1) Semi-structured interviews</strong> with bank tellers and microcredit credit officers at financial institutions in Kampala and Kabale, which identified that manual end-of-day reconciliation required up to 90 minutes.
+        <strong>(2) Document analysis</strong> of Bank of Uganda (BoU) Financial Institutions regulations regarding KYC and Anti-Money Laundering reporting thresholds.
+        <strong>(3) Scenario analysis</strong> analyzing concurrent account updates and edge-case withdrawals to design deterministic deadlock prevention.
+    </p>
+
+    <h3>2.3 Functional & Non-Functional Requirements</h3>
+    <ul>
+        <li><strong>FR1 (Customer KYC Management):</strong> Capture Individual (NIN, DOB, Gender) and Corporate (URSB Reg, TIN, Sector) customers.</li>
+        <li><strong>FR2 (Account Operations):</strong> Maintain Savings and Current accounts with minimum balance reserves and overdraft parameters.</li>
+        <li><strong>FR3 (Cash Deposits & Withdrawals):</strong> Atomic execution of deposits and withdrawals via stored procedures with instant ledger updates.</li>
+        <li><strong>FR4 (Electronic Fund Transfers):</strong> Atomic inter-account transfers enforcing dual-entry bookkeeping and deadlock prevention.</li>
+        <li><strong>FR5 (Microfinance Facility Management):</strong> Disburse and track micro-loans (Agricultural, Women-in-Business, MSME) with automatic status closure upon repayment.</li>
+        <li><strong>FR6 (Security Triggers & Audit):</strong> Automated enforcement of non-negative balances, distinct transfer accounts, and immutable audit logging.</li>
+        <li><strong>FR7 (Analytical Reporting):</strong> Dedicated views for SDG 8 financial inclusion, regional branch liquidity, and teller balancing.</li>
+        <li><strong>NFR1 (ACID Concurrency):</strong> InnoDB engine with row-level locking (<code>FOR UPDATE</code>) and exception rollback handlers.</li>
+        <li><strong>NFR2 (Security & Least Privilege):</strong> Role-Based Access Control (RBAC) ensuring no stakeholder possesses excess privileges.</li>
+    </ul>
+
+    <!-- SECTION 3 -->
+    <div class="page-break"></div>
+    <h2>3. Conceptual & Logical Database Design</h2>
+    <h3>3.1 Enhanced Entity-Relationship (EER) Architecture</h3>
+    <p>
+        The database architecture implements Enhanced Entity-Relationship (EER) modeling:
+    </p>
+    <ul>
+        <li><strong>Customer Superclass/Subclass Specialization (Disjoint <code>{d}</code>):</strong> 
+            <code>Customers</code> is specialized into <code>Individual_Customers</code> (personal KYC) and <code>Corporate_Customers</code> (SMEs and agricultural cooperatives). Total participation ensures every customer belongs to one subclass.
+        </li>
+        <li><strong>Account Superclass/Subclass Specialization (Disjoint <code>{d}</code>):</strong>
+            <code>Accounts</code> is specialized into <code>Savings_Accounts</code> (interest-bearing, minimum balance reserve) and <code>Current_Accounts</code> (overdraft limits, maintenance fees).
+        </li>
+        <li><strong>Microfinance Lending Entities:</strong>
+            <code>Loans</code> links directly to customers, accounts, and appraised loan officers, serviced by installment records in <code>Loan_Repayments</code>.
+        </li>
+    </ul>
+
+    <h3>3.2 Referential Integrity & Normalization</h3>
+    <p>
+        The relational schema is normalized to <strong>Third Normal Form (3NF)</strong> and <strong>Boyce-Codd Normal Form (BCNF)</strong>. All functional dependencies rely strictly on candidate keys. Foreign keys specify <code>ON UPDATE CASCADE</code> and <code>ON DELETE RESTRICT</code> to prevent orphan transactions, with <code>ON DELETE CASCADE</code> for specialized subclass extensions.
+    </p>
+
+    <!-- SECTION 4 -->
+    <h2>4. Data Dictionary</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Table</th>
+                <th>Column</th>
+                <th>Type</th>
+                <th>Constraints</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>branches</code></td>
+                <td>branch_id<br>branch_code<br>region</td>
+                <td>INT<br>VARCHAR(20)<br>VARCHAR(50)</td>
+                <td>PK, Auto Inc<br>UNIQUE, NOT NULL<br>NOT NULL</td>
+                <td>Captures regional bank hubs (Kampala, Kabale, Mbarara, Jinja, Gulu).</td>
+            </tr>
+            <tr>
+                <td><code>employees</code></td>
+                <td>employee_id<br>branch_id<br>position</td>
+                <td>INT<br>INT<br>VARCHAR(50)</td>
+                <td>PK, Auto Inc<br>FK -> branches<br>CHECK</td>
+                <td>Bank personnel with defined organizational positions.</td>
+            </tr>
+            <tr>
+                <td><code>users</code></td>
+                <td>user_id<br>employee_id<br>username<br>role</td>
+                <td>INT<br>INT<br>VARCHAR(50)<br>VARCHAR(30)</td>
+                <td>PK, Auto Inc<br>FK, UNIQUE<br>UNIQUE, NOT NULL<br>CHECK (ADMIN, etc.)</td>
+                <td>Authentication credentials with bcrypt password hashes and roles.</td>
+            </tr>
+            <tr>
+                <td><code>customers</code></td>
+                <td>customer_id<br>customer_type<br>phone</td>
+                <td>INT<br>VARCHAR(20)<br>VARCHAR(25)</td>
+                <td>PK, Auto Inc<br>CHECK (INDIVIDUAL, CORP)<br>UNIQUE, NOT NULL</td>
+                <td>Superclass entity storing shared contact and branch association.</td>
+            </tr>
+            <tr>
+                <td><code>individual_customers</code></td>
+                <td>customer_id<br>national_id<br>gender</td>
+                <td>INT<br>VARCHAR(30)<br>VARCHAR(10)</td>
+                <td>PK, FK -> customers<br>UNIQUE, NOT NULL<br>CHECK (MALE, FEMALE)</td>
+                <td>Specialization subclass for personal banking KYC (SDG gender metrics).</td>
+            </tr>
+            <tr>
+                <td><code>corporate_customers</code></td>
+                <td>customer_id<br>tax_identification_number<br>business_sector</td>
+                <td>INT<br>VARCHAR(30)<br>VARCHAR(50)</td>
+                <td>PK, FK -> customers<br>UNIQUE, NOT NULL<br>CHECK</td>
+                <td>Specialization subclass for SMEs, cooperatives, and agribusinesses.</td>
+            </tr>
+            <tr>
+                <td><code>accounts</code></td>
+                <td>account_id<br>account_number<br>balance</td>
+                <td>INT<br>VARCHAR(30)<br>DECIMAL(15,2)</td>
+                <td>PK, Auto Inc<br>UNIQUE, NOT NULL<br>CHECK (balance >= 0)</td>
+                <td>Core depository accounts maintaining real-time UGX balances.</td>
+            </tr>
+            <tr>
+                <td><code>loans</code></td>
+                <td>loan_id<br>loan_reference<br>principal_amount<br>outstanding_balance</td>
+                <td>INT<br>VARCHAR(50)<br>DECIMAL(15,2)<br>DECIMAL(15,2)</td>
+                <td>PK, Auto Inc<br>UNIQUE, NOT NULL<br>CHECK (> 0)<br>CHECK (>= 0)</td>
+                <td>Microfinance credit facilities aligned with SDG 8 & 1.</td>
+            </tr>
+            <tr>
+                <td><code>transactions</code></td>
+                <td>transaction_id<br>account_id<br>amount<br>reference_number</td>
+                <td>INT<br>INT<br>DECIMAL(15,2)<br>VARCHAR(50)</td>
+                <td>PK, Auto Inc<br>FK -> accounts<br>CHECK (> 0)<br>UNIQUE</td>
+                <td>Immutable financial ledger entries for every movement.</td>
+            </tr>
+            <tr>
+                <td><code>audit_logs</code></td>
+                <td>audit_id<br>user_id<br>action_type<br>old_value / new_value</td>
+                <td>INT<br>INT<br>VARCHAR(50)<br>TEXT</td>
+                <td>PK, Auto Inc<br>FK -> users<br>NOT NULL<br>NULLABLE</td>
+                <td>Forensic audit trail capturing triggers, security alerts, and changes.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECTION 5 -->
+    <div class="page-break"></div>
+    <h2>5. Database Programming, Automation & Security</h2>
+    <h3>5.1 Stored Procedures</h3>
+    <ul>
+        <li><code>sp_deposit(p_account_no, p_amount, p_employee_id, p_channel, p_desc, OUT p_bal, OUT p_ref, OUT p_stat)</code>: Executes atomic cash deposits with row-level locks, ledger insertion, and receipt code generation.</li>
+        <li><code>sp_withdraw(p_account_no, p_amount, p_employee_id, p_channel, p_desc, OUT p_bal, OUT p_ref, OUT p_stat)</code>: Enforces active status and minimum balance reserve before debiting.</li>
+        <li><code>sp_transfer_funds(p_src, p_dest, p_amount, p_user_id, p_employee_id, p_desc, OUT p_ref, OUT p_bal, OUT p_stat)</code>: Atomic inter-account transfer preventing deadlocks by acquiring locks in deterministic ascending ID order (<code>LEAST(src,dest)</code> then <code>GREATEST(src,dest)</code>).</li>
+        <li><code>sp_disburse_microfinance_loan(p_cust_id, p_acc_no, p_officer_id, p_prod, p_principal, p_rate, p_term, OUT p_loan_ref, OUT p_acc_bal, OUT p_stat)</code>: Appraises and disburses micro-credit into the borrower's account within a single ACID transaction.</li>
+        <li><code>sp_record_loan_repayment(p_loan_ref, p_amount, p_method, p_employee_id, p_notes, OUT p_rem_bal, OUT p_stat)</code>: Decrements outstanding debt and auto-closes loans when fully paid.</li>
+    </ul>
+
+    <h3>5.2 Automation Triggers</h3>
+    <ul>
+        <li><code>trg_accounts_prevent_negative_balance</code> (BEFORE UPDATE): Signals SQLSTATE '45000' if an update results in a negative balance.</li>
+        <li><code>trg_transfers_distinct_accounts</code> (BEFORE INSERT): Prohibits transfers between identical source and destination accounts.</li>
+        <li><code>trg_accounts_audit_balance_change</code> (AFTER UPDATE): Automatically writes old and new balance snapshots into <code>audit_logs</code>.</li>
+        <li><code>trg_customers_audit_kyc_change</code> (AFTER UPDATE): Captures KYC contact and status modifications.</li>
+        <li><code>trg_transactions_aml_alert</code> (AFTER INSERT): Automatically flags transactions exceeding UGX 10,000,000 as high-priority AML alerts.</li>
+    </ul>
+
+    <h3>5.3 Analytical Views & Role-Based Access Control (RBAC)</h3>
+    <p>
+        Seven views deliver operational intelligence: <code>v_sdg8_financial_inclusion_metrics</code>, <code>v_customer_portfolio</code>, <code>v_branch_financial_summary</code>, <code>v_daily_transaction_summary</code>, <code>v_loan_portfolio_and_risk</code>, <code>v_teller_daily_activity</code>, and <code>v_suspicious_aml_transactions</code>.
+    </p>
+    <p>
+        The Principle of Least Privilege is enforced across five database roles:
+        <strong>role_bank_admin</strong> (all privileges), 
+        <strong>role_branch_manager</strong> (oversight views and operational procedures), 
+        <strong>role_bank_teller</strong> (views on accounts/customers, procedures for deposits, withdrawals, and transfers; zero audit log access), 
+        <strong>role_loan_officer</strong> (loan views and disbursement/repayment procedures), and 
+        <strong>role_compliance_auditor</strong> (strictly read-only on audit logs and compliance views).
+    </p>
+
+    <!-- SECTION 6 -->
+    <h2>6. Backup Strategy, Verification Testing & Results</h2>
+    <h3>6.1 Backup & Disaster Recovery Runbook</h3>
+    <p>
+        Full logical dumps are automated via <code>backup_database.bat</code> using <code>mysqldump</code> with <code>--routines --triggers --events --single-transaction</code>, ensuring an RTO < 15 minutes. Point-in-time recovery is supported via binary logs (RPO < 5 minutes). Restoration is executable via <code>restore_database.bat</code>.
+    </p>
+
+    <h3>6.2 Test Execution Matrix</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Test Case</th>
+                <th>Objective</th>
+                <th>Action & Input</th>
+                <th>Expected Result</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>TC01</strong></td>
+                <td>Check Constraint Integrity</td>
+                <td>Insert negative balance</td>
+                <td>Rejected by MySQL CHECK constraint</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC02</strong></td>
+                <td>Procedure <code>sp_deposit</code></td>
+                <td>Deposit UGX 250,000 into SUM100001</td>
+                <td>Balance updated; receipt generated</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC03</strong></td>
+                <td>Procedure <code>sp_withdraw</code></td>
+                <td>Withdraw UGX 50,000 from SUM100001</td>
+                <td>Balance debited; min reserve verified</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC04</strong></td>
+                <td>Procedure <code>sp_transfer_funds</code></td>
+                <td>Transfer UGX 75,000 from SUM100001 to SUM100002</td>
+                <td>Dual-entry ledger updated; fee applied</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC05</strong></td>
+                <td>Procedure <code>sp_disburse_microfinance_loan</code></td>
+                <td>Disburse UGX 3,000,000 agricultural credit</td>
+                <td>Loan facility created; account credited</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC06</strong></td>
+                <td>Procedure <code>sp_record_loan_repayment</code></td>
+                <td>Repay UGX 1,000,000 on active loan</td>
+                <td>Outstanding balance decremented</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC07</strong></td>
+                <td>Trigger <code>trg_accounts_prevent_negative_balance</code></td>
+                <td>Direct update balance < 0</td>
+                <td>SQLSTATE '45000' signal; rolled back</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC08</strong></td>
+                <td>Trigger <code>trg_accounts_audit_balance_change</code></td>
+                <td>Verify audit logging on balance change</td>
+                <td>Forensic audit entry recorded</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC09</strong></td>
+                <td>View <code>v_sdg8_financial_inclusion_metrics</code></td>
+                <td>Query SDG 8 metrics</td>
+                <td>Credit volume and recovery % returned</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+            <tr>
+                <td><strong>TC10</strong></td>
+                <td>RBAC Least Privilege Boundary</td>
+                <td>Teller queries <code>audit_logs</code></td>
+                <td>Permission denied by MySQL security</td>
+                <td><strong>PASSED</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECTION 7 -->
+    <h2>7. Conclusion</h2>
+    <p>
+        The Sumit Bank Management System fulfills all five milestones specified in the Uganda Christian University CSC2209 examination curriculum. The project combines Enhanced Entity-Relationship design, atomic stored procedures, automated business rule triggers, granular role-based security, disaster recovery automation, and an interactive web dashboard. It serves as an optimized, secure, and production-ready banking solution advancing financial inclusion under UN SDG 8 and SDG 1.
+    </p>
+
+</body>
+</html>

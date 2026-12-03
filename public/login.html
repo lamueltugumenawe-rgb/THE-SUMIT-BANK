@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SUMIT BANK - Core Banking & Microfinance Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #06192e;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+};
+        /* AUTOMATIC BACKGROUND SLIDESHOW */
+#bankSlideshow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bank-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.bank-slide.active {
+    opacity: 1;
+}
+
+/* DARK OVERLAY */
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        135deg,
+        rgba(2, 15, 45, 0.72),
+        rgba(3, 32, 75, 0.48),
+        rgba(0, 10, 35, 0.72)
+    );
+    pointer-events: none;
+        }
+        .bank-badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #0d47a1;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .btn-bank {
+            background: #0d47a1;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-bank:hover {
+            background: #093170;
+            color: white;
+            transform: translateY(-1px);
+        }
+        .demo-chip {
+            cursor: pointer;
+            font-size: 11px;
+            padding: 4px 8px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 2px;
+            display: inline-block;
+            transition: background 0.15s;
+        }
+        .demo-chip:hover {
+            background: #e2e8f0;
+        }
+    /* THE SUMIT BANK LOGIN CARD */
+.login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 2;
+}
+   /* PREMIUM LOGIN CARD ANIMATION */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.login-card {
+    animation: cardEntrance 1s ease-out;
+}
+
+/* PREMIUM SIGN-IN BUTTON EFFECT */
+.btn-bank {
+    transition: all 0.3s ease;
+}
+
+.btn-bank:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(13, 71, 161, 0.35);
+} 
+  /* PREMIUM SLIDESHOW INDICATORS */
+#slideshowIndicators {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 90%;
+    padding: 10px 15px;
+    background: rgba(3, 25, 55, 0.92);
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.slide-indicator {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slide-indicator.active {
+    background: #f5c542;
+    transform: scale(1.5);
+    box-shadow: 0 0 8px rgba(245, 197, 66, 0.8);
+}
+
+.slide-indicator:hover {
+    background: #ffffff;
+} 
+   /* PREMIUM DEMO STAFF BUTTONS */
+.demo-chip {
+    display: inline-block;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    color: #0d47a1;
+    border: 1px solid #1976d2;
+    padding: 8px 13px;
+    margin: 4px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.demo-chip strong {
+    color: #082b59;
+}
+
+.demo-chip:hover {
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    color: #ffffff;
+    border-color: #f5c542;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(13, 71, 161, 0.3);
+}
+
+.demo-chip:hover strong {
+    color: #f5c542;
+} 
+    </style>
+</head>
+
+<body>
+
+    <!-- THE SUMIT BANK AUTOMATIC BACKGROUND -->
+    <div id="bankSlideshow" aria-hidden="true"></div>
+
+    <!-- DARK BACKGROUND OVERLAY -->
+    <div class="background-overlay" aria-hidden="true"></div>
+<div id="slideshowIndicators"></div>
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+        <div class="text-center mb-3">
+            <span class="bank-badge"><i class="fa-solid fa-building-columns me-1"></i> UCU CSC2209 Project</span>
+           <h2 class="fw-bold text-dark mb-1" style="color: #0d47a1 !important;">
+    THE SUMIT BANK
+</h2>
+
+<h6 class="fw-semibold mb-2" style="color: #173b70;">
+    Welcome to Your Trusted Banking Partner
+</h6>
+
+<p class="text-muted small">
+    Core Banking & Microfinance System
+</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold text-secondary small">Bank Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
+                    <input type="text" id="username" class="form-control" placeholder="e.g. peter_admin" required autofocus>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label fw-semibold text-secondary small">Staff Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-muted"></i></span>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" id="loginButton" class="btn btn-bank w-100 mb-3">
+                <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> SECURE SIGN IN
+            </button>
+            <div id="message" class="text-center small py-1"></div>
+        </form>
+
+        <div class="border-top pt-3 mt-2">
+            <p class="text-muted small fw-semibold mb-1 text-center"><i class="fa-solid fa-key me-1"></i> Quick Demo Staff Credentials:</p>
+            <div class="text-center">
+                <span class="demo-chip" onclick="fillCreds('peter_admin', 'Admin123!')"><strong>Admin:</strong> peter_admin</span>
+                <span class="demo-chip" onclick="fillCreds('mary_teller', 'Teller123!')"><strong>Teller:</strong> mary_teller</span>
+                <span class="demo-chip" onclick="fillCreds('brian_loan', 'Loan123!')"><strong>Loans:</strong> brian_loan</span>
+                <span class="demo-chip" onclick="fillCreds('david_auditor', 'Auditor123!')"><strong>Auditor:</strong> david_auditor</span>
+            </div>
+        </div>
+
+        <div class="text-center mt-3 pt-2 text-muted" style="font-size: 11px;">
+            Uganda Christian University &bull; Advent 2026 Examination
+        </div>
+    </div>
+
+    <script>
+        // THE SUMIT BANK AUTOMATIC BACKGROUND SLIDESHOW
+
+const bankImages = [
+    "/images/confidence-01.jpg",
+    "/images/confidence-02.jpg",
+    "/images/confidence-03.jpg",
+    "/images/confidence-04.jpg",
+    "/images/confidence-05.jpg",
+    "/images/confidence-06.jpg",
+    "/images/promotional-01.jpg",
+    "/images/promotional-02.jpg",
+    "/images/promotional-03.jpg",
+    "/images/promotional-04.jpg",
+    "/images/promotional-05.jpg",
+    "/images/promotional-06.jpg",
+    "/images/promotional-07.jpg",
+    "/images/promotional-08.jpg",
+    "/images/promotional-09.jpg"
+];
+
+const slideshow = document.getElementById("bankSlideshow");
+let currentSlide = 0;
+
+bankImages.forEach((imagePath, index) => {
+    const slide = document.createElement("div");
+    slide.className = "bank-slide";
+    slide.style.backgroundImage = `url("${imagePath}")`;
+
+    if (index === 0) {
+        slide.classList.add("active");
+    }
+
+    slideshow.appendChild(slide);
+
+    const preload = new Image();
+    preload.src = imagePath;
+});
+
+// GET SLIDES AND INDICATOR CONTAINER
+const slides = document.querySelectorAll(".bank-slide");
+const indicatorsContainer = document.getElementById("slideshowIndicators");
+
+// CREATE 15 CLICKABLE INDICATORS
+const indicators = [];
+
+bankImages.forEach((image, index) => {
+    const dot = document.createElement("button");
+
+    dot.type = "button";
+    dot.className = "slide-indicator";
+    dot.setAttribute("aria-label", `Show background image ${index + 1}`);
+
+    if (index === 0) {
+        dot.classList.add("active");
+    }
+
+    dot.addEventListener("click", () => {
+        showSlide(index);
+    });
+
+    indicatorsContainer.appendChild(dot);
+    indicators.push(dot);
+});
+
+// DISPLAY SELECTED BACKGROUND
+function showSlide(index) {
+    slides[currentSlide].classList.remove("active");
+    indicators[currentSlide].classList.remove("active");
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add("active");
+    indicators[currentSlide].classList.add("active");
+}
+
+// AUTOMATIC SLIDESHOW
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+        const nextSlide = (currentSlide + 1) % slides.length;
+        showSlide(nextSlide);
+    }, 5000);
+}
+        function fillCreds(u, p) {
+            document.getElementById('username').value = u;
+            document.getElementById('password').value = p;
+        }
+
+        const loginForm = document.getElementById('loginForm');
+        const message = document.getElementById('message');
+        const loginButton = document.getElementById('loginButton');
+
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            loginButton.disabled = true;
+            loginButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Authenticating...';
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    message.className = 'text-center small py-1 text-success fw-bold';
+                    message.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + result.message + ' Redirecting...';
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 600);
+                } else {
+                    message.className = 'text-center small py-1 text-danger fw-bold';
+                    message.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ' + (result.message || 'Login failed');
+                    loginButton.disabled = false;
+                    loginButton.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket me-1"></i> SECURE SIGN IN';
+                }
+            } catch (err) {
+                message.className = 'text-center small py-1 text-danger';
+                message.textContent = 'Connection error: unable to contact banking server.';
+                loginButton.disabled = false;
+                loginButton.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket me-1"></i> SECURE SIGN IN';
+            }
+        });
+    </script>
+</body>
+</html>

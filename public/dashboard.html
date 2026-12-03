@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SUMIT BANK - Management Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bank-primary: #0a2947;
+            --bank-secondary: #0d47a1;
+            --bank-accent: #00897b;
+            --bank-bg: #f8fafc;
+        }
+        body {
+            background-color: var(--bank-bg);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .navbar-bank {
+            background: linear-gradient(90deg, #071b36, #0d47a1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .stat-card {
+            border-left: 5px solid var(--bank-secondary);
+        }
+        .stat-card.accent {
+            border-left-color: var(--bank-accent);
+        }
+        .stat-card.warning-edge {
+            border-left-color: #f59e0b;
+        }
+        .stat-card.danger-edge {
+            border-left-color: #ef4444;
+        }
+        .nav-pills .nav-link {
+            color: #475569;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 18px;
+            margin-right: 6px;
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--bank-secondary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.3);
+        }
+        .badge-role {
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .badge-ugx {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 700;
+        }
+        .table-custom th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .receipt-card {
+            background: #ecfdf5;
+            border: 1px dashed #10b981;
+            border-radius: 10px;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-bank py-2 sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <i class="fa-solid fa-building-columns fs-4 me-2 text-warning"></i>
+                <span>THE SUMIT BANK</span>
+                <span class="badge bg-light text-primary ms-2 fs-6" style="font-size: 10px !important;">UCU IT PROJECT</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="text-white text-end me-3 d-none d-sm-block">
+                    <div class="fw-semibold small" id="navUsername">Loading...</div>
+                    <span class="badge bg-warning text-dark badge-role" id="navRole">STAFF</span>
+                </div>
+                <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+                    <i class="fa-solid fa-power-off me-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container-fluid px-4 py-4">
+
+        <!-- SDG 8 BANNER -->
+        <div class="alert alert-primary bg-white border border-primary-subtle d-flex flex-wrap align-items-center justify-content-between p-3 mb-4 rounded-3 shadow-sm">
+            <div class="d-flex align-items-center mb-2 mb-md-0">
+                <div class="bg-primary text-white p-2 rounded-circle me-3">
+                    <i class="fa-solid fa-chart-line fs-5"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold text-primary">United Nations Sustainable Development Goal 8 & 1 Alignment</h6>
+                    <p class="mb-0 text-muted small">Target 8.10: Strengthening domestic financial capacity, microfinance access & financial inclusion in Uganda</p>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/THE_SUMIT_BANK_DOCUMENTATION_REPORT.html" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <i class="fa-solid fa-file-lines me-1"></i> Documentation Report
+                </a>
+                <a href="/THE_SUMIT_BANK_PRESENTATION.html" target="_blank" class="btn btn-sm btn-primary">
+                    <i class="fa-solid fa-file-powerpoint me-1"></i> Presentation Deck
+                </a>
+            </div>
+        </div>
+
+        <!-- KPI SUMMARY CARDS -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card stat-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-muted small fw-semibold">Total Credit Disbursed</span>
+                        <i class="fa-solid fa-hand-holding-dollar text-primary fs-5"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0 text-dark" id="kpiCredit">UGX 0</h4>
+                    <small class="text-muted" id="kpiLoansCount">0 Loans Issued</small>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card stat-card accent p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-muted small fw-semibold">Loan Recovery Rate</span>
+                        <i class="fa-solid fa-percent text-success fs-5"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0 text-success" id="kpiRecovery">0%</h4>
+                    <small class="text-muted">Performing Portfolio Ratio</small>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card stat-card warning-edge p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-muted small fw-semibold">Grassroots & SME Share</span>
+                        <i class="fa-solid fa-seedling text-warning fs-5"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0 text-dark" id="kpiGrassroots">0%</h4>
+                    <small class="text-muted">Agriculture & Women Traders</small>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card stat-card danger-edge p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-muted small fw-semibold">Operational Branches</span>
+                        <i class="fa-solid fa-map-location-dot text-danger fs-5"></i>
+                    </div>
+                    <h4 class="fw-bold mb-0 text-dark" id="kpiBranches">5 Hubs</h4>
+                    <small class="text-muted">Kampala, Kabale, Mbarara, Jinja, Gulu</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <ul class="nav nav-pills mb-4 bg-white p-2 rounded-3 shadow-sm" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-ops-tab" data-bs-toggle="pill" data-bs-target="#pills-ops" type="button" role="tab">
+                    <i class="fa-solid fa-cash-register me-1"></i> Teller Operations (Stored Procedures)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-accounts-tab" data-bs-toggle="pill" data-bs-target="#pills-accounts" type="button" role="tab" onclick="loadCustomerPortfolio()">
+                    <i class="fa-solid fa-users-rectangle me-1"></i> Customer & Account Portfolio
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-loans-tab" data-bs-toggle="pill" data-bs-target="#pills-loans" type="button" role="tab" onclick="loadLoansData()">
+                    <i class="fa-solid fa-coins me-1"></i> Microfinance Lending (SDG 8 & 1)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-branches-tab" data-bs-toggle="pill" data-bs-target="#pills-branches" type="button" role="tab" onclick="loadBranchSummary()">
+                    <i class="fa-solid fa-chart-pie me-1"></i> Branch & Liquidity Analytics
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-audit-tab" data-bs-toggle="pill" data-bs-target="#pills-audit" type="button" role="tab" onclick="loadAuditLogs()">
+                    <i class="fa-solid fa-shield-halved me-1"></i> Security & Audit Forensics
+                </button>
+            </li>
+        </ul>
+
+        <!-- TAB CONTENTS -->
+        <div class="tab-content" id="pills-tabContent">
+
+            <!-- TAB 1: TELLER OPERATIONS -->
+            <div class="tab-pane fade show active" id="pills-ops" role="tabpanel">
+                <div class="row g-4">
+                    <!-- Deposit Form -->
+                    <div class="col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-success-subtle text-success p-2 rounded-circle me-2">
+                                    <i class="fa-solid fa-arrow-down-long"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0 text-success">Cash Deposit</h5>
+                            </div>
+                            <p class="text-muted small">Invokes <code>sp_deposit</code> with atomic row-level locking and transaction recording.</p>
+                            <form id="depositForm">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Target Account</label>
+                                    <select class="form-select account-selector" id="depAccount" required>
+                                        <option value="">-- Choose Account --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Amount (UGX)</label>
+                                    <input type="number" step="1000" min="1000" id="depAmount" class="form-control" placeholder="e.g. 100000" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Transaction Description</label>
+                                    <input type="text" id="depDesc" class="form-control" placeholder="Counter cash deposit">
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 fw-semibold">
+                                    <i class="fa-solid fa-check me-1"></i> Execute Deposit
+                                </button>
+                            </form>
+                            <div id="depReceipt" class="receipt-card mt-3 d-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Withdrawal Form -->
+                    <div class="col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-danger-subtle text-danger p-2 rounded-circle me-2">
+                                    <i class="fa-solid fa-arrow-up-long"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0 text-danger">Cash Withdrawal</h5>
+                            </div>
+                            <p class="text-muted small">Invokes <code>sp_withdraw</code> enforcing mandatory minimum balance & daily limits.</p>
+                            <form id="withdrawForm">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Source Account</label>
+                                    <select class="form-select account-selector" id="wthAccount" required>
+                                        <option value="">-- Choose Account --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Amount (UGX)</label>
+                                    <input type="number" step="1000" min="1000" id="wthAmount" class="form-control" placeholder="e.g. 50000" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Transaction Description</label>
+                                    <input type="text" id="wthDesc" class="form-control" placeholder="Counter cash withdrawal">
+                                </div>
+                                <button type="submit" class="btn btn-danger w-100 fw-semibold">
+                                    <i class="fa-solid fa-hand-holding-dollar me-1"></i> Execute Withdrawal
+                                </button>
+                            </form>
+                            <div id="wthReceipt" class="receipt-card mt-3 d-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Transfer Form -->
+                    <div class="col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary-subtle text-primary p-2 rounded-circle me-2">
+                                    <i class="fa-solid fa-right-left"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0 text-primary">Inter-Account Transfer</h5>
+                            </div>
+                            <p class="text-muted small">Invokes <code>sp_transfer_funds</code> with deadlock prevention and dual-entry ledger.</p>
+                            <form id="transferForm">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Source Account</label>
+                                    <select class="form-select account-selector" id="trfSource" required>
+                                        <option value="">-- Choose Source --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Destination Account</label>
+                                    <select class="form-select account-selector" id="trfDest" required>
+                                        <option value="">-- Choose Destination --</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Transfer Amount (UGX)</label>
+                                    <input type="number" step="1000" min="1000" id="trfAmount" class="form-control" placeholder="e.g. 75000" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Description</label>
+                                    <input type="text" id="trfDesc" class="form-control" placeholder="Inter-account electronic transfer">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Transfer Funds
+                                </button>
+                            </form>
+                            <div id="trfReceipt" class="receipt-card mt-3 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ACCOUNTS & CUSTOMER PORTFOLIO -->
+            <div class="tab-pane fade" id="pills-accounts" role="tabpanel">
+                <div class="card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                        <div>
+                            <h5 class="fw-bold mb-1">Unified Customer & Account Portfolio</h5>
+                            <p class="text-muted small mb-0">Querying <code>v_customer_portfolio</code> combining Individual & Corporate Specializations</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="loadCustomerPortfolio()">
+                            <i class="fa-solid fa-rotate me-1"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Type</th>
+                                    <th>NIN / Tax ID</th>
+                                    <th>Phone / District</th>
+                                    <th>Branch</th>
+                                    <th>Account No</th>
+                                    <th>Account Type</th>
+                                    <th>Balance (UGX)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolioTableBody">
+                                <tr><td colspan="10" class="text-center py-4">Loading portfolio...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: MICROFINANCE LENDING -->
+            <div class="tab-pane fade" id="pills-loans" role="tabpanel">
+                <div class="row g-4 mb-4">
+                    <!-- Disburse Loan Form -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 h-100">
+                            <h5 class="fw-bold text-primary mb-2"><i class="fa-solid fa-file-invoice-dollar me-2"></i>Appraise & Disburse Micro-Credit</h5>
+                            <p class="text-muted small">Invokes <code>sp_disburse_microfinance_loan</code> targeting smallholders and female MSMEs (SDG 8 & 1).</p>
+                            <form id="loanDisburseForm">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Customer</label>
+                                        <select class="form-select" id="loanCustomer" required>
+                                            <option value="">-- Choose Customer --</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Credit Account</label>
+                                        <select class="form-select account-selector" id="loanAccount" required>
+                                            <option value="">-- Choose Account --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Loan Product</label>
+                                        <select class="form-select" id="loanProduct" required>
+                                            <option value="AGRICULTURAL_INPUT">Agricultural Input Facility</option>
+                                            <option value="WOMEN_IN_BUSINESS">Women in Business Credit</option>
+                                            <option value="MSME_GROWTH">MSME Working Capital</option>
+                                            <option value="EMERGENCY_MICRO">Emergency Micro-Loan</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Principal (UGX)</label>
+                                        <input type="number" id="loanPrincipal" class="form-control" placeholder="e.g. 2500000" required>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Interest Rate (%)</label>
+                                        <input type="number" step="0.5" id="loanRate" class="form-control" value="9.5" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Term (Months)</label>
+                                        <input type="number" id="loanTerm" class="form-control" value="6" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                                    <i class="fa-solid fa-stamp me-1"></i> Disburse Microfinance Facility
+                                </button>
+                            </form>
+                            <div id="loanDisbReceipt" class="receipt-card mt-3 d-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Repay Loan Form -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 h-100">
+                            <h5 class="fw-bold text-success mb-2"><i class="fa-solid fa-handshake me-2"></i>Record Loan Repayment</h5>
+                            <p class="text-muted small">Invokes <code>sp_record_loan_repayment</code>, deducting balance and auto-closing cleared loans.</p>
+                            <form id="loanRepayForm">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Active Loan Facility</label>
+                                    <select class="form-select" id="repayLoanRef" required>
+                                        <option value="">-- Choose Loan Reference --</option>
+                                    </select>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Repayment Amount (UGX)</label>
+                                        <input type="number" step="1000" min="1000" id="repayAmount" class="form-control" placeholder="e.g. 500000" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Payment Method</label>
+                                        <select class="form-select" id="repayMethod">
+                                            <option value="CASH">Cash Counter</option>
+                                            <option value="MOBILE_MONEY">MTN / Airtel Mobile Money</option>
+                                            <option value="ACCOUNT_DEBIT">Direct Account Debit</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Repayment Notes</label>
+                                    <input type="text" id="repayNotes" class="form-control" placeholder="Installment payment notes">
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 fw-semibold">
+                                    <i class="fa-solid fa-receipt me-1"></i> Record Repayment
+                                </button>
+                            </form>
+                            <div id="loanRepayReceipt" class="receipt-card mt-3 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Loans Table -->
+                <div class="card p-4">
+                    <h5 class="fw-bold mb-1">Microfinance Loan Portfolio & Risk Grading</h5>
+                    <p class="text-muted small mb-3">Sourced from <code>v_loan_portfolio_and_risk</code></p>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Loan Ref</th>
+                                    <th>Borrower</th>
+                                    <th>Product</th>
+                                    <th>Principal (UGX)</th>
+                                    <th>Repaid (UGX)</th>
+                                    <th>Outstanding (UGX)</th>
+                                    <th>Recovery %</th>
+                                    <th>Due Date</th>
+                                    <th>Portfolio Risk</th>
+                                    <th>Assigned Officer</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loansTableBody">
+                                <tr><td colspan="10" class="text-center py-4">Loading loans...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: BRANCH & LIQUIDITY ANALYTICS -->
+            <div class="tab-pane fade" id="pills-branches" role="tabpanel">
+                <div class="card p-4">
+                    <h5 class="fw-bold mb-1">Regional Branch Financial Performance & Liquidity</h5>
+                    <p class="text-muted small mb-3">Grouped aggregation view <code>v_branch_financial_summary</code></p>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Branch Code</th>
+                                    <th>Branch Name</th>
+                                    <th>Region</th>
+                                    <th>Location</th>
+                                    <th>Total Clients</th>
+                                    <th>Total Accounts</th>
+                                    <th>Savings Deposits (UGX)</th>
+                                    <th>Current Deposits (UGX)</th>
+                                    <th>Total Liquidity (UGX)</th>
+                                    <th>Avg Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branchTableBody">
+                                <tr><td colspan="10" class="text-center py-4">Loading branch analytics...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: SECURITY & AUDIT FORENSICS -->
+            <div class="tab-pane fade" id="pills-audit" role="tabpanel">
+                <div class="row g-4">
+                    <!-- AML Alerts -->
+                    <div class="col-lg-12">
+                        <div class="card p-4 border border-warning">
+                            <h5 class="fw-bold text-dark mb-1">
+                                <i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>
+                                Anti-Money Laundering (AML) Compliance View (<code>v_suspicious_aml_transactions</code>)
+                            </h5>
+                            <p class="text-muted small mb-3">Automated surveillance flags all transactions exceeding Bank of Uganda threshold (UGX 5,000,000+)</p>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover table-custom align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Ref Number</th>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Amount (UGX)</th>
+                                            <th>Channel</th>
+                                            <th>Account Holder</th>
+                                            <th>Branch</th>
+                                            <th>Compliance Flag</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="amlTableBody">
+                                        <tr><td colspan="8" class="text-center py-3">Loading AML alerts...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- General Audit Logs -->
+                    <div class="col-lg-12">
+                        <div class="card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="fw-bold mb-0"><i class="fa-solid fa-fingerprint text-primary me-2"></i>Immutable System Audit Logs</h5>
+                                    <p class="text-muted small mb-0">Automated triggers capturing balance updates, user access, and schema events</p>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="loadAuditLogs()">
+                                    <i class="fa-solid fa-rotate me-1"></i> Refresh Logs
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover table-custom align-middle" style="font-size: 13px;">
+                                    <thead>
+                                        <tr>
+                                            <th>Log ID</th>
+                                            <th>Action Type</th>
+                                            <th>Table Affected</th>
+                                            <th>Record ID</th>
+                                            <th>Previous State</th>
+                                            <th>New State</th>
+                                            <th>IP Address</th>
+                                            <th>Timestamp</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="auditTableBody">
+                                        <tr><td colspan="8" class="text-center py-4">Loading audit logs...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Formatting helper
+        function formatUGX(val) {
+            return new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX', maximumFractionDigits: 0 }).format(val || 0);
+        }
+
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+                const data = await res.json();
+                document.getElementById('navUsername').textContent = data.user.username;
+                document.getElementById('navRole').textContent = data.user.role;
+            } catch (err) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login.html';
+        });
+
+        // Load Accounts dropdowns
+        async function loadAccountDropdowns() {
+            try {
+                const res = await fetch('/api/reports/accounts');
+                const result = await res.json();
+                if (result.status === 'success') {
+                    const selectors = document.querySelectorAll('.account-selector');
+                    selectors.forEach(sel => {
+                        const currentVal = sel.value;
+                        sel.innerHTML = '<option value="">-- Choose Account --</option>';
+                        result.data.forEach(acc => {
+                            const opt = document.createElement('option');
+                            opt.value = acc.account_number;
+                            opt.textContent = `${acc.account_number} - ${acc.customer_name} (${formatUGX(acc.balance)})`;
+                            sel.appendChild(opt);
+                        });
+                        sel.value = currentVal;
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load Customers dropdown
+        async function loadCustomersDropdown() {
+            try {
+                const res = await fetch('/api/reports/customers');
+                const result = await res.json();
+                if (result.status === 'success') {
+                    const sel = document.getElementById('loanCustomer');
+                    sel.innerHTML = '<option value="">-- Choose Customer --</option>';
+                    result.data.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.customer_id;
+                        opt.textContent = `${c.customer_id}: ${c.customer_name} (${c.district} - ${c.customer_type})`;
+                        sel.appendChild(opt);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load SDG & KPI summary
+        async function loadSDGMetrics() {
+            try {
+                const res = await fetch('/api/reports/sdg-metrics');
+                const result = await res.json();
+                if (result.status === 'success' && result.data) {
+                    const d = result.data;
+                    document.getElementById('kpiCredit').textContent = formatUGX(d.total_credit_disbursed_ugx);
+                    document.getElementById('kpiLoansCount').textContent = `${d.total_loans_issued || 0} Facilities Issued`;
+                    document.getElementById('kpiRecovery').textContent = `${d.overall_recovery_rate_pct || 0}%`;
+                    document.getElementById('kpiGrassroots').textContent = `${d.grassroots_inclusion_share_pct || 0}%`;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load Customer Portfolio Table
+        async function loadCustomerPortfolio() {
+            try {
+                const res = await fetch('/api/reports/portfolio');
+                const result = await res.json();
+                const tbody = document.getElementById('portfolioTableBody');
+                tbody.innerHTML = '';
+                if (result.status === 'success' && result.data.length > 0) {
+                    result.data.forEach(r => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><span class="badge bg-light text-dark border">#${r.customer_id}</span></td>
+                            <td class="fw-bold">${r.customer_display_name}</td>
+                            <td><span class="badge ${r.customer_type === 'CORPORATE' ? 'bg-primary' : 'bg-info text-dark'}">${r.customer_type}</span></td>
+                            <td><code>${r.national_id_or_tin || 'N/A'}</code></td>
+                            <td><small>${r.phone}<br><span class="text-muted">${r.district}</span></small></td>
+                            <td>${r.branch_name}</td>
+                            <td><strong>${r.account_number || 'NO ACCOUNT'}</strong></td>
+                            <td><span class="badge bg-secondary">${r.account_type || 'N/A'}</span></td>
+                            <td class="fw-bold text-success">${formatUGX(r.current_balance)}</td>
+                            <td><span class="badge bg-success">${r.account_status || 'ACTIVE'}</span></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="10" class="text-center py-3 text-muted">No records found</td></tr>';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load Loans Table & Repayment Dropdown
+        async function loadLoansData() {
+            try {
+                const res = await fetch('/api/reports/loans');
+                const result = await res.json();
+                const tbody = document.getElementById('loansTableBody');
+                const repaySel = document.getElementById('repayLoanRef');
+                tbody.innerHTML = '';
+                repaySel.innerHTML = '<option value="">-- Choose Loan Reference --</option>';
+
+                if (result.status === 'success' && result.data.length > 0) {
+                    result.data.forEach(l => {
+                        if (l.portfolio_risk_status !== 'FULLY_REPAID') {
+                            const opt = document.createElement('option');
+                            opt.value = l.loan_reference;
+                            opt.textContent = `${l.loan_reference} - ${l.borrower_name} (Bal: ${formatUGX(l.outstanding_balance)})`;
+                            repaySel.appendChild(opt);
+                        }
+
+                        let badgeClass = 'bg-success';
+                        if (l.portfolio_risk_status === 'OVERDUE_DEFAULT_RISK') badgeClass = 'bg-danger';
+                        if (l.portfolio_risk_status === 'DUE_SOON_ATTENTION') badgeClass = 'bg-warning text-dark';
+                        if (l.portfolio_risk_status === 'FULLY_REPAID') badgeClass = 'bg-secondary';
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${l.loan_reference}</strong></td>
+                            <td>${l.borrower_name} <br><small class="text-muted">${l.customer_type}</small></td>
+                            <td><span class="badge bg-light text-primary border">${l.loan_product}</span></td>
+                            <td class="fw-semibold">${formatUGX(l.principal_amount)}</td>
+                            <td class="text-success">${formatUGX(l.amount_repaid)}</td>
+                            <td class="fw-bold text-danger">${formatUGX(l.outstanding_balance)}</td>
+                            <td><span class="badge badge-ugx">${l.repayment_rate_percentage}%</span></td>
+                            <td><small>${l.due_date ? l.due_date.substring(0,10) : ''}</small></td>
+                            <td><span class="badge ${badgeClass}">${l.portfolio_risk_status}</span></td>
+                            <td><small>${l.assigned_loan_officer}</small></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load Branch Summary Table
+        async function loadBranchSummary() {
+            try {
+                const res = await fetch('/api/reports/branches');
+                const result = await res.json();
+                const tbody = document.getElementById('branchTableBody');
+                tbody.innerHTML = '';
+                if (result.status === 'success' && result.data.length > 0) {
+                    result.data.forEach(b => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><code>SUM00${b.branch_id}</code></td>
+                            <td class="fw-bold">${b.branch_name}</td>
+                            <td><span class="badge bg-light text-dark border">${b.region}</span></td>
+                            <td><small>${b.location}</small></td>
+                            <td><span class="badge bg-secondary">${b.total_customers} Clients</span></td>
+                            <td>${b.total_accounts}</td>
+                            <td>${formatUGX(b.total_savings_deposits)}</td>
+                            <td>${formatUGX(b.total_current_deposits)}</td>
+                            <td class="fw-bold text-primary">${formatUGX(b.total_branch_liquidity)}</td>
+                            <td class="text-muted">${formatUGX(b.average_account_balance)}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load Audit Logs and AML Alerts
+        async function loadAuditLogs() {
+            try {
+                // AML
+                const amlRes = await fetch('/api/reports/aml');
+                const amlResult = await amlRes.json();
+                const amlTbody = document.getElementById('amlTableBody');
+                amlTbody.innerHTML = '';
+                if (amlResult.status === 'success' && amlResult.data.length > 0) {
+                    amlResult.data.forEach(a => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${a.reference_number}</strong></td>
+                            <td><small>${a.transaction_date ? a.transaction_date.replace('T', ' ').substring(0,19) : ''}</small></td>
+                            <td><span class="badge bg-light text-dark border">${a.transaction_type}</span></td>
+                            <td class="fw-bold text-danger">${formatUGX(a.amount_ugx)}</td>
+                            <td><span class="badge bg-secondary">${a.channel}</span></td>
+                            <td>${a.account_holder}</td>
+                            <td>${a.branch_name}</td>
+                            <td><span class="badge bg-danger">${a.compliance_flag}</span></td>
+                        `;
+                        amlTbody.appendChild(tr);
+                    });
+                } else {
+                    amlTbody.innerHTML = '<tr><td colspan="8" class="text-center py-2 text-muted">No high-risk transactions flagged.</td></tr>';
+                }
+
+                // Audit
+                const auditRes = await fetch('/api/reports/audit');
+                const auditResult = await auditRes.json();
+                const auditTbody = document.getElementById('auditTableBody');
+                auditTbody.innerHTML = '';
+                if (auditResult.status === 'success' && auditResult.data.length > 0) {
+                    auditResult.data.forEach(log => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>#${log.audit_id}</td>
+                            <td><span class="badge bg-dark">${log.action_type}</span></td>
+                            <td><code>${log.table_name}</code></td>
+                            <td>${log.record_id || '-'}</td>
+                            <td><small class="text-muted">${log.old_value || 'NULL'}</small></td>
+                            <td><small class="fw-semibold text-primary">${log.new_value || 'NULL'}</small></td>
+                            <td><small>${log.ip_address}</small></td>
+                            <td><small>${log.action_date ? log.action_date.replace('T', ' ').substring(0,19) : ''}</small></td>
+                        `;
+                        auditTbody.appendChild(tr);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // DEPOSIT FORM SUBMISSION
+        document.getElementById('depositForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const receipt = document.getElementById('depReceipt');
+            receipt.classList.add('d-none');
+
+            const payload = {
+                account_number: document.getElementById('depAccount').value,
+                amount: document.getElementById('depAmount').value,
+                description: document.getElementById('depDesc').value
+            };
+
+            try {
+                const res = await fetch('/api/operations/deposit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                receipt.classList.remove('d-none');
+                if (res.ok) {
+                    receipt.className = 'receipt-card mt-3 bg-success-subtle border border-success';
+                    receipt.innerHTML = `
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-circle-check me-1"></i> ${data.message}</h6>
+                        <div class="small">
+                            <div><strong>Reference:</strong> <code>${data.reference}</code></div>
+                            <div><strong>New Balance:</strong> ${formatUGX(data.new_balance)}</div>
+                        </div>
+                    `;
+                    document.getElementById('depAmount').value = '';
+                    loadAccountDropdowns();
+                    loadSDGMetrics();
+                } else {
+                    receipt.className = 'receipt-card mt-3 bg-danger-subtle border border-danger text-danger';
+                    receipt.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation me-1"></i> Error:</strong> ${data.message}`;
+                }
+            } catch (err) {
+                alert('Connection failure: ' + err.message);
+            }
+        });
+
+        // WITHDRAWAL FORM SUBMISSION
+        document.getElementById('withdrawForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const receipt = document.getElementById('wthReceipt');
+            receipt.classList.add('d-none');
+
+            const payload = {
+                account_number: document.getElementById('wthAccount').value,
+                amount: document.getElementById('wthAmount').value,
+                description: document.getElementById('wthDesc').value
+            };
+
+            try {
+                const res = await fetch('/api/operations/withdraw', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                receipt.classList.remove('d-none');
+                if (res.ok) {
+                    receipt.className = 'receipt-card mt-3 bg-success-subtle border border-success';
+                    receipt.innerHTML = `
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-circle-check me-1"></i> ${data.message}</h6>
+                        <div class="small">
+                            <div><strong>Reference:</strong> <code>${data.reference}</code></div>
+                            <div><strong>New Balance:</strong> ${formatUGX(data.new_balance)}</div>
+                        </div>
+                    `;
+                    document.getElementById('wthAmount').value = '';
+                    loadAccountDropdowns();
+                    loadSDGMetrics();
+                } else {
+                    receipt.className = 'receipt-card mt-3 bg-danger-subtle border border-danger text-danger';
+                    receipt.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation me-1"></i> Error:</strong> ${data.message}`;
+                }
+            } catch (err) {
+                alert('Connection failure: ' + err.message);
+            }
+        });
+
+        // TRANSFER FORM SUBMISSION
+        document.getElementById('transferForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const receipt = document.getElementById('trfReceipt');
+            receipt.classList.add('d-none');
+
+            const payload = {
+                source_account_number: document.getElementById('trfSource').value,
+                destination_account_number: document.getElementById('trfDest').value,
+                amount: document.getElementById('trfAmount').value,
+                description: document.getElementById('trfDesc').value
+            };
+
+            try {
+                const res = await fetch('/api/operations/transfer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                receipt.classList.remove('d-none');
+                if (res.ok) {
+                    receipt.className = 'receipt-card mt-3 bg-success-subtle border border-success';
+                    receipt.innerHTML = `
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-circle-check me-1"></i> ${data.message}</h6>
+                        <div class="small">
+                            <div><strong>Transfer Ref:</strong> <code>${data.reference}</code></div>
+                            <div><strong>New Source Balance:</strong> ${formatUGX(data.new_source_balance)}</div>
+                        </div>
+                    `;
+                    document.getElementById('trfAmount').value = '';
+                    loadAccountDropdowns();
+                    loadSDGMetrics();
+                } else {
+                    receipt.className = 'receipt-card mt-3 bg-danger-subtle border border-danger text-danger';
+                    receipt.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation me-1"></i> Error:</strong> ${data.message}`;
+                }
+            } catch (err) {
+                alert('Connection failure: ' + err.message);
+            }
+        });
+
+        // LOAN DISBURSEMENT SUBMISSION
+        document.getElementById('loanDisburseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const receipt = document.getElementById('loanDisbReceipt');
+            receipt.classList.add('d-none');
+
+            const payload = {
+                customer_id: document.getElementById('loanCustomer').value,
+                account_number: document.getElementById('loanAccount').value,
+                loan_product: document.getElementById('loanProduct').value,
+                principal: document.getElementById('loanPrincipal').value,
+                interest_rate: document.getElementById('loanRate').value,
+                term_months: document.getElementById('loanTerm').value
+            };
+
+            try {
+                const res = await fetch('/api/operations/disburse-loan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                receipt.classList.remove('d-none');
+                if (res.ok) {
+                    receipt.className = 'receipt-card mt-3 bg-success-subtle border border-success';
+                    receipt.innerHTML = `
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-circle-check me-1"></i> ${data.message}</h6>
+                        <div class="small">
+                            <div><strong>Loan Reference:</strong> <code>${data.loan_reference}</code></div>
+                            <div><strong>Credited Account Balance:</strong> ${formatUGX(data.disbursed_account_balance)}</div>
+                        </div>
+                    `;
+                    loadLoansData();
+                    loadAccountDropdowns();
+                    loadSDGMetrics();
+                } else {
+                    receipt.className = 'receipt-card mt-3 bg-danger-subtle border border-danger text-danger';
+                    receipt.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation me-1"></i> Error:</strong> ${data.message}`;
+                }
+            } catch (err) {
+                alert('Connection failure: ' + err.message);
+            }
+        });
+
+        // LOAN REPAYMENT SUBMISSION
+        document.getElementById('loanRepayForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const receipt = document.getElementById('loanRepayReceipt');
+            receipt.classList.add('d-none');
+
+            const payload = {
+                loan_reference: document.getElementById('repayLoanRef').value,
+                amount: document.getElementById('repayAmount').value,
+                payment_method: document.getElementById('repayMethod').value,
+                notes: document.getElementById('repayNotes').value
+            };
+
+            try {
+                const res = await fetch('/api/operations/repay-loan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                receipt.classList.remove('d-none');
+                if (res.ok) {
+                    receipt.className = 'receipt-card mt-3 bg-success-subtle border border-success';
+                    receipt.innerHTML = `
+                        <h6 class="fw-bold text-success mb-1"><i class="fa-solid fa-circle-check me-1"></i> Repayment Processed</h6>
+                        <div class="small">
+                            <div><strong>Status:</strong> ${data.repayment_status}</div>
+                            <div><strong>Remaining Balance:</strong> ${formatUGX(data.remaining_balance)}</div>
+                        </div>
+                    `;
+                    document.getElementById('repayAmount').value = '';
+                    loadLoansData();
+                    loadAccountDropdowns();
+                    loadSDGMetrics();
+                } else {
+                    receipt.className = 'receipt-card mt-3 bg-danger-subtle border border-danger text-danger';
+                    receipt.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation me-1"></i> Error:</strong> ${data.message}`;
+                }
+            } catch (err) {
+                alert('Connection failure: ' + err.message);
+            }
+        });
+
+        // INITIAL LOAD
+        window.addEventListener('DOMContentLoaded', async () => {
+            await checkAuth();
+            await loadAccountDropdowns();
+            await loadCustomersDropdown();
+            await loadSDGMetrics();
+        });
+    </script>
+</body>
+</html>

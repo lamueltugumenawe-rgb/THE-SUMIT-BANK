@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+
+# Database backups
+backups/
+the_sumit_bank_final_backup.sql
+the_sumit_bank_full_dump.sql
+SUMIT_BANK_DATABASE_PROJECT_CSC2209.zip
+
+# Temporary files
+~$*
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

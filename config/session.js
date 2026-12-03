@@ -8,7 +8,8 @@ const sessionConfig = session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
         maxAge: 30 * 60 * 1000
     }
 });
